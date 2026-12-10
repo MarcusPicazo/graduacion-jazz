@@ -14,7 +14,7 @@ Está pensada primero para iPhone (en vertical) y también se ve bien en escrito
 | 1 | **Gran entrada** | Se abre el telón azul, se encienden los reflectores y entra Mapache Mapachoso con toga y birrete. Hace una reverencia, suben los aplausos, cae confeti dorado, azul y blanco y dice: «¡Señorita Jazz! Hoy es un día muy, muy importante…». |
 | 2 | **Las flores** | El ramo aparece en sus patitas y crece mientras se lo entrega. Lleva rosas, jazmines blancos (por su nombre), tulipanes, follaje, papel kraft y moño azul. Caen pétalos flotando: «Estas flores son para ti, por todo tu esfuerzo». |
 | 3 | **El reconocimiento** | Un pergamino marfil con orla dorada se desenrolla y el texto aparece línea por línea. Al final la medalla se mece y se estampa el sello de lacre azul. |
-| 4 | **Celebración** | El mapache lanza el birrete al aire (sube en arco, gira y vuelve a caer en su cabeza), suena la ovación más fuerte con cañones de confeti y se escribe con letras doradas «¡Felicidades, Jazz! Te quiero mucho. — Marcus 💙». Abajo queda un botón discreto, **Volver a ver**. |
+| 4 | **Celebración** | El mapache lanza el birrete al aire (sube en arco, gira y vuelve a caer en su cabeza), suena la ovación más fuerte con cañones de confeti y se escribe con letras doradas «¡Felicidades, Jazz! Te amo mucho. — Marcus 💙». Abajo queda un botón discreto, **Volver a ver**. |
 
 ### Aplausos (sin archivos de audio)
 
