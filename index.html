@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>¡Felicidades, Jazz! 🎓</title>
+<meta name="description" content="Mapache Mapachoso tiene algo muy importante que decirle a Jazz en el día de su graduación.">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="¡Felicidades, Jazz! 🎓">
+<meta property="og:description" content="Mapache Mapachoso tiene algo muy importante que decirte en el día de tu graduación.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="¡Felicidades, Jazz! 🎓">
+<meta name="twitter:description" content="Mapache Mapachoso tiene algo muy importante que decirte en el día de tu graduación.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-scene="0">
+
+<!-- =========================================================
+     ESCENARIO (capa fija de fondo): telón, reflectores, piso
+     ========================================================= -->
+<div id="stage" class="stage" aria-hidden="true">
+  <div class="stage-bg"></div>
+  <div class="beam beam--left"></div>
+  <div class="beam beam--right"></div>
+  <div class="floor-glow"></div>
+  <div class="curtain curtain--left"><span class="curtain-fringe"></span></div>
+  <div class="curtain curtain--right"><span class="curtain-fringe"></span></div>
+  <div class="valance"><span class="valance-trim"></span></div>
+</div>
+
+<!-- =========================================================
+     ACTORES (capa fija): Mapache Mapachoso y el ramo
+     Se posicionan por JS sobre los "slots" de cada escena.
+     ========================================================= -->
+<div id="actors" class="actors" aria-hidden="true">
+
+  <div id="mapache-actor" class="actor mapache-actor">
+    <div class="mapache-shadow"></div>
+    <div id="mapache-bob" class="mapache-bob">
+      <!-- Mapache Mapachoso: copia literal del personaje original
+           (RaccoonCharacter.jsx, mismo viewBox, coordenadas, colores y trazos).
+           Lo único nuevo son las capas de ropa: #toga, #birrete y las mangas. -->
+      <svg id="mapache-svg" viewBox="-40 -30 350 250" xmlns="http://www.w3.org/2000/svg" overflow="visible" role="img" aria-label="Mapache Mapachoso con toga y birrete de graduación">
+        <defs>
+          <clipPath id="tail-clip"><path d="M 130,150 Q 240,200 270,70 C 200,40 150,10 110,80 L 120,120 Z" /></clipPath>
+        </defs>
+        <g id="tail">
+          <path d="M 130,150 Q 240,200 270,70 C 200,40 150,10 110,80 L 120,120 Z" fill="#9ca3af" stroke="#4b5563" stroke-width="7" />
+          <g clip-path="url(#tail-clip)">
+            <path d="M 155,105 L 195,165" stroke="#374151" stroke-width="22" stroke-linecap="round" />
+            <path d="M 185,75 L 230,135" stroke="#374151" stroke-width="22" stroke-linecap="round" />
+            <path d="M 215,50 L 255,105" stroke="#374151" stroke-width="20" stroke-linecap="round" />
+          </g>
+        </g>
+        <g id="body-group">
+          <ellipse cx="100" cy="135" rx="55" ry="50" fill="#9ca3af" stroke="#4b5563" stroke-width="6" />
+          <ellipse cx="100" cy="140" rx="35" ry="32" fill="#f3f4f6" />
+
+          <!-- ROPA (capa nueva): toga azul con cuello en V y estola dorada -->
+          <g id="toga">
+            <path fill-rule="evenodd" d="M 60,104 C 46,116 40,150 37,184 Q 50,190 64,186 Q 82,191 100,187 Q 118,191 136,186 Q 150,190 163,184 C 160,150 154,116 140,104 Q 100,96 60,104 Z M 86,118 L 100,148 L 114,118 Z" fill="#1e3a8a" stroke="#172554" stroke-width="5" stroke-linejoin="round" />
+            <path d="M 50,128 Q 45,152 44,180" fill="none" stroke="#3b5bcc" stroke-width="3" stroke-linecap="round" opacity=".55" />
+            <path d="M 151,130 Q 155,152 156,178" fill="none" stroke="#3b5bcc" stroke-width="2.5" stroke-linecap="round" opacity=".35" />
+            <path d="M 60,152 Q 58,169 57,185" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
+            <path d="M 76,156 Q 75,172 75,187" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
+            <path d="M 124,156 Q 125,172 125,187" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
+            <path d="M 140,152 Q 142,169 143,185" fill="none" stroke="#172554" stroke-width="2.5" stroke-linecap="round" opacity=".7" />
+            <g id="estola">
+              <path d="M 76,114 L 87,116 L 98,146 L 95,188 L 83,189 L 85,150 Z" fill="#cda45e" stroke="#a8823f" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 124,114 L 113,116 L 102,146 L 105,188 L 117,189 L 115,150 Z" fill="#cda45e" stroke="#a8823f" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 87.5,119 L 96,142" fill="none" stroke="#f0dcae" stroke-width="1.4" stroke-linecap="round" opacity=".9" />
+              <path d="M 112.5,119 L 104,142" fill="none" stroke="#f0dcae" stroke-width="1.4" stroke-linecap="round" opacity=".9" />
+              <path d="M 84,180 L 95,179.5" stroke="#a8823f" stroke-width="1.4" />
+              <path d="M 116,180 L 105,179.5" stroke="#a8823f" stroke-width="1.4" />
+            </g>
+          </g>
+
+          <g id="feet">
+            <path d="M 45,170 L 85,170 L 65,185 Z" fill="#6b7280" stroke="#4b5563" stroke-width="4" />
+            <path d="M 155,170 L 115,170 L 135,185 Z" fill="#6b7280" stroke="#4b5563" stroke-width="4" />
+          </g>
+          <g id="head">
+            <path d="M 40,50 L 20,10 L 75,30 Z" fill="#9ca3af" stroke="#4b5563" stroke-width="6" />
+            <path d="M 38,42 L 25,18 L 65,30 Z" fill="#fbcfe8" />
+            <path d="M 160,50 L 180,10 L 125,30 Z" fill="#9ca3af" stroke="#4b5563" stroke-width="6" />
+            <path d="M 162,42 L 175,18 L 135,30 Z" fill="#fbcfe8" />
+            <ellipse cx="100" cy="75" rx="70" ry="52" fill="#9ca3af" stroke="#4b5563" stroke-width="6" />
+            <path d="M 30,75 L 30,45 Q 100,60 170,45 L 170,75 Q 170,105 100,85 Q 30,105 30,75 Z" fill="#4b5563" />
+            <ellipse cx="100" cy="98" rx="35" ry="25" fill="#f3f4f6" />
+            <g id="eyes-group">
+              <circle cx="65" cy="72" r="12" fill="#111827" /><circle cx="62" cy="68" r="4" fill="white" />
+              <circle cx="135" cy="72" r="12" fill="#111827" /><circle cx="132" cy="68" r="4" fill="white" />
+            </g>
+            <ellipse cx="100" cy="90" rx="8" ry="6" fill="#111827" />
+            <path id="mouth-smile" d="M 88,105 Q 100,118 112,105" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" />
+            <g id="mouth-open">
+              <path d="M 80,98 Q 100,138 120,98 Q 100,114 80,98 Z" fill="#7f1d1d" stroke="#111827" stroke-width="2" />
+              <path d="M 84,99 L 90,89 L 96,99 Z" fill="#f8fafc" />
+              <path d="M 116,99 L 110,89 L 104,99 Z" fill="#f8fafc" />
+              <ellipse cx="100" cy="119" rx="8" ry="5" fill="#fb7185" />
+            </g>
+
+            <!-- ROPA (capa nueva): birrete azul entre las orejas, con borla dorada -->
+            <g id="birrete">
+              <g id="birrete-cap">
+                <path d="M 79,12 L 80,31 Q 100,42 120,31 L 121,12 Z" fill="#1e3a8a" stroke="#172554" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 81,27 Q 100,37 119,27" fill="none" stroke="#172554" stroke-width="2" opacity=".55" />
+                <path d="M 52,6 L 100,21 L 148,6 L 148,11 L 100,26 L 52,11 Z" fill="#172554" stroke="#172554" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 52,6 L 100,-9 L 148,6 L 100,21 Z" fill="#1e3a8a" stroke="#172554" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 60,6 L 100,-5" fill="none" stroke="#3b5bcc" stroke-width="2" stroke-linecap="round" opacity=".85" />
+                <path d="M 100,-5 L 139,6" fill="none" stroke="#3b5bcc" stroke-width="1.6" stroke-linecap="round" opacity=".45" />
+                <circle cx="100" cy="6" r="3.6" fill="#cda45e" stroke="#a8823f" stroke-width="1.2" />
+                <g id="tassel">
+                  <path d="M 100,6 Q 113,8 124,13.5" fill="none" stroke="#cda45e" stroke-width="2" stroke-linecap="round" />
+                  <path d="M 124,13.5 L 124,33" fill="none" stroke="#cda45e" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="124" cy="33" r="2.8" fill="#e8c788" stroke="#a8823f" stroke-width="1" />
+                  <path d="M 121,35 L 118.5,47 Q 124,49.5 129.5,47 L 127,35 Z" fill="#cda45e" stroke="#a8823f" stroke-width="1" stroke-linejoin="round" />
+                  <path d="M 121.6,38 L 120.6,46.5 M 124,38 L 124,47.5 M 126.4,38 L 127.4,46.5" fill="none" stroke="#a8823f" stroke-width=".8" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="arms">
+            <g id="arm-left">
+              <path d="M 60,130 L 75,160 L 90,150" fill="none" stroke="#6b7280" stroke-width="14" stroke-linecap="round" />
+              <!-- ROPA (capa nueva): manga ancha -->
+              <g class="sleeve">
+                <path d="M 67,120 L 74,141 Q 79,154 81,169 Q 70,177 61,168 Q 51,151 48,131 Q 56,120 67,120 Z" fill="#1e3a8a" stroke="#172554" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M 58,134 Q 62,150 68,166" fill="none" stroke="#172554" stroke-width="2" stroke-linecap="round" opacity=".65" />
+                <path d="M 53,135 Q 55,148 60,159" fill="none" stroke="#3b5bcc" stroke-width="2" stroke-linecap="round" opacity=".5" />
+                <path d="M 75,144 Q 79,155 79.5,166" fill="none" stroke="#3b5bcc" stroke-width="2.4" stroke-linecap="round" opacity=".9" />
+              </g>
+            </g>
+            <g id="arm-right">
+              <path d="M 140,130 L 125,160 L 110,150" fill="none" stroke="#6b7280" stroke-width="14" stroke-linecap="round" />
+              <g class="sleeve">
+                <path d="M 133,120 L 126,141 Q 121,154 119,169 Q 130,177 139,168 Q 149,151 152,131 Q 144,120 133,120 Z" fill="#1e3a8a" stroke="#172554" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M 142,134 Q 138,150 132,166" fill="none" stroke="#172554" stroke-width="2" stroke-linecap="round" opacity=".65" />
+                <path d="M 147,135 Q 145,148 140,159" fill="none" stroke="#3b5bcc" stroke-width="2" stroke-linecap="round" opacity=".35" />
+                <path d="M 125,144 Q 121,155 120.5,166" fill="none" stroke="#3b5bcc" stroke-width="2.4" stroke-linecap="round" opacity=".9" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Ramo de flores (SVG): rosas, jazmines, tulipanes, follaje, papel kraft y moño azul -->
+  <div id="bouquet-actor" class="actor bouquet-actor">
+    <svg id="bouquet-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g-rose" cx="45%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#f7c6d2"/><stop offset="55%" stop-color="#e78aa3"/><stop offset="100%" stop-color="#b9446a"/>
+        </radialGradient>
+        <radialGradient id="g-rose-red" cx="45%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#f08a95"/><stop offset="55%" stop-color="#cf3f55"/><stop offset="100%" stop-color="#8e1b33"/>
+        </radialGradient>
+        <radialGradient id="g-rose-ivory" cx="45%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#fffaf0"/><stop offset="60%" stop-color="#f6e7cf"/><stop offset="100%" stop-color="#d9bf96"/>
+        </radialGradient>
+        <linearGradient id="g-tulip" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffd0c2"/><stop offset="100%" stop-color="#ee7a6a"/>
+        </linearGradient>
+        <linearGradient id="g-kraft" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e3c595"/><stop offset="50%" stop-color="#cfa66c"/><stop offset="100%" stop-color="#a97f4a"/>
+        </linearGradient>
+        <linearGradient id="g-kraft-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d8b682"/><stop offset="100%" stop-color="#b48a55"/>
+        </linearGradient>
+
+        <g id="leaf"><path d="M 0,0 Q 13,-22 0,-48 Q -13,-22 0,0 Z" fill="#4f7d56"/><path d="M 0,-3 Q 2,-24 0,-44" fill="none" stroke="#7fb08a" stroke-width="1.4"/></g>
+        <g id="leaf-dark"><path d="M 0,0 Q 12,-20 0,-44 Q -12,-20 0,0 Z" fill="#355f3f"/><path d="M 0,-3 Q 2,-22 0,-40" fill="none" stroke="#5c8c67" stroke-width="1.2"/></g>
+        <g id="euca">
+          <path d="M 0,0 Q 4,-30 -2,-62" fill="none" stroke="#6e8f7d" stroke-width="2"/>
+          <circle cx="-7" cy="-12" r="7" fill="#9dbcab"/><circle cx="7" cy="-24" r="7.5" fill="#8fb3a0"/>
+          <circle cx="-6" cy="-38" r="6.5" fill="#a8c7b6"/><circle cx="6" cy="-50" r="6" fill="#93b6a3"/><circle cx="-2" cy="-62" r="5" fill="#a8c7b6"/>
+        </g>
+        <g id="rose">
+          <circle r="24" fill="url(#g-rose)"/>
+          <path d="M -22,6 Q -24,-16 -2,-22 Q 18,-22 23,-2 Q 14,-12 -1,-12 Q -15,-11 -22,6 Z" fill="#c9557a" opacity=".55"/>
+          <path d="M -19,10 Q -6,22 12,18 Q 22,13 22,2 Q 14,14 0,13 Q -11,13 -19,10 Z" fill="#b9446a" opacity=".45"/>
+          <path d="M -9,1 Q -10,-10 0,-11 Q 10,-10 9,0 Q 8,8 0,8 Q -5,7 -5,1 Q -4,-4 1,-4 Q 4,-3 4,1" fill="none" stroke="#9c2f54" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M -16,-6 Q -12,-16 -2,-17" fill="none" stroke="#fbe0e7" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g id="rose-red">
+          <circle r="22" fill="url(#g-rose-red)"/>
+          <path d="M -20,5 Q -22,-15 -2,-20 Q 17,-20 21,-2 Q 13,-11 -1,-11 Q -14,-10 -20,5 Z" fill="#a8253f" opacity=".55"/>
+          <path d="M -8,1 Q -9,-9 0,-10 Q 9,-9 8,0 Q 7,7 0,7 Q -4,6 -4,1 Q -3,-3 1,-3 Q 3.5,-2.5 3.5,1" fill="none" stroke="#6f1024" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M -15,-5 Q -11,-14 -2,-15" fill="none" stroke="#ffc2c9" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <g id="rose-ivory">
+          <circle r="20" fill="url(#g-rose-ivory)"/>
+          <path d="M -18,5 Q -20,-13 -2,-18 Q 15,-18 19,-2 Q 12,-10 -1,-10 Q -12,-9 -18,5 Z" fill="#d9bf96" opacity=".6"/>
+          <path d="M -7,1 Q -8,-8 0,-9 Q 8,-8 7,0 Q 6,6 0,6 Q -4,5 -4,1 Q -3,-3 1,-3" fill="none" stroke="#b5925f" stroke-width="1.9" stroke-linecap="round"/>
+        </g>
+        <g id="jasmine">
+          <g fill="#fffdf6" stroke="#e8dcc0" stroke-width=".7">
+            <ellipse cx="0" cy="-7" rx="3.6" ry="7"/>
+            <ellipse cx="0" cy="-7" rx="3.6" ry="7" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-7" rx="3.6" ry="7" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-7" rx="3.6" ry="7" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-7" rx="3.6" ry="7" transform="rotate(288)"/>
+          </g>
+          <circle r="2.4" fill="#f2cf6b"/>
+        </g>
+        <g id="jasmine-bud"><ellipse cx="0" cy="-5" rx="2.4" ry="5.5" fill="#fff6f0" stroke="#ead7c9" stroke-width=".6"/><ellipse cx="0" cy="-9" rx="1.6" ry="2" fill="#f4c4cf" opacity=".8"/></g>
+        <g id="tulip">
+          <path d="M 0,8 L 0,40" stroke="#4f7d56" stroke-width="3" stroke-linecap="round"/>
+          <path d="M -13,-10 Q -16,12 0,14 Q 16,12 13,-10 L 7,-1 L 0,-14 L -7,-1 Z" fill="url(#g-tulip)" stroke="#d9604f" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M -7,-1 Q -6,10 0,12 Q 6,10 7,-1 L 0,-14 Z" fill="#f59a87" opacity=".7"/>
+        </g>
+      </defs>
+
+      <!-- papel kraft trasero (abanico) -->
+      <path d="M 150,300 L 18,95 Q 40,70 70,88 Q 92,40 128,62 Q 150,30 172,62 Q 208,40 230,88 Q 260,70 282,95 Z" fill="url(#g-kraft-back)" stroke="#94693a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 150,300 L 70,88 M 150,300 L 128,62 M 150,300 L 172,62 M 150,300 L 230,88" fill="none" stroke="#a87c48" stroke-width="1.4" opacity=".6"/>
+
+      <!-- follaje de fondo -->
+      <use href="#euca" transform="translate(72,190) rotate(-38)"/>
+      <use href="#euca" transform="translate(228,190) rotate(36)"/>
+      <use href="#leaf-dark" transform="translate(95,170) rotate(-55)"/>
+      <use href="#leaf-dark" transform="translate(205,170) rotate(55)"/>
+      <use href="#leaf" transform="translate(120,140) rotate(-20)"/>
+      <use href="#leaf" transform="translate(180,140) rotate(22)"/>
+      <use href="#leaf-dark" transform="translate(150,120) rotate(-4)"/>
+      <use href="#leaf" transform="translate(80,215) rotate(-75)"/>
+      <use href="#leaf" transform="translate(220,215) rotate(75)"/>
+
+      <!-- tulipanes -->
+      <use href="#tulip" transform="translate(88,92) rotate(-18)"/>
+      <use href="#tulip" transform="translate(214,94) rotate(16)"/>
+      <use href="#tulip" transform="translate(150,58)"/>
+
+      <!-- rosas -->
+      <use href="#rose" transform="translate(150,150) scale(1.15)"/>
+      <use href="#rose-red" transform="translate(110,128)"/>
+      <use href="#rose-ivory" transform="translate(190,126)"/>
+      <use href="#rose-red" transform="translate(196,172) scale(.95)"/>
+      <use href="#rose" transform="translate(104,176) scale(.92)"/>
+      <use href="#rose-ivory" transform="translate(150,104) scale(.85)"/>
+      <use href="#rose" transform="translate(232,140) scale(.72)"/>
+      <use href="#rose-red" transform="translate(68,146) scale(.72)"/>
+
+      <!-- jazmines (guiño a su nombre) -->
+      <use href="#jasmine" transform="translate(128,96)"/>
+      <use href="#jasmine" transform="translate(174,92) rotate(20)"/>
+      <use href="#jasmine" transform="translate(84,120) rotate(10)"/>
+      <use href="#jasmine" transform="translate(216,114) rotate(-15)"/>
+      <use href="#jasmine" transform="translate(130,190) rotate(30)"/>
+      <use href="#jasmine" transform="translate(172,198) rotate(-12)"/>
+      <use href="#jasmine" transform="translate(76,176) rotate(40)"/>
+      <use href="#jasmine" transform="translate(224,178) rotate(-30)"/>
+      <use href="#jasmine" transform="translate(150,190) scale(.85)"/>
+      <use href="#jasmine" transform="translate(62,112) scale(.8)"/>
+      <use href="#jasmine" transform="translate(240,108) scale(.8) rotate(25)"/>
+      <use href="#jasmine-bud" transform="translate(112,78) rotate(-20)"/>
+      <use href="#jasmine-bud" transform="translate(190,76) rotate(18)"/>
+      <use href="#jasmine-bud" transform="translate(98,108) rotate(-35)"/>
+      <use href="#jasmine-bud" transform="translate(252,128) rotate(40)"/>
+      <use href="#jasmine-bud" transform="translate(50,132) rotate(-45)"/>
+
+      <!-- papel kraft frontal (cono) -->
+      <path d="M 52,170 Q 100,206 150,200 Q 200,206 248,170 L 168,330 Q 150,338 132,330 Z" fill="url(#g-kraft)" stroke="#94693a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 52,170 Q 100,206 150,200 L 138,330" fill="none" stroke="#a87c48" stroke-width="1.4" opacity=".7"/>
+      <path d="M 248,170 Q 200,206 150,200" fill="none" stroke="#f1dcb4" stroke-width="2" opacity=".6"/>
+      <path d="M 78,184 L 140,322" fill="none" stroke="#f1dcb4" stroke-width="1.6" opacity=".45"/>
+      <path d="M 215,188 L 160,322" fill="none" stroke="#94693a" stroke-width="1.4" opacity=".5"/>
+
+      <!-- tallos que asoman -->
+      <path d="M 143,330 L 140,378 M 150,332 L 150,382 M 157,330 L 160,377" stroke="#4f7d56" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- moño azul -->
+      <g id="bow">
+        <path d="M 150,300 Q 120,330 112,372 L 126,366 L 134,378 Q 140,336 150,304 Z" fill="#1e3a8a" stroke="#172554" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 150,300 Q 180,330 188,372 L 174,366 L 166,378 Q 160,336 150,304 Z" fill="#2747a8" stroke="#172554" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 150,296 Q 112,268 100,290 Q 96,312 150,304 Z" fill="#2747a8" stroke="#172554" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 150,296 Q 188,268 200,290 Q 204,312 150,304 Z" fill="#1e3a8a" stroke="#172554" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 108,290 Q 120,282 140,296" fill="none" stroke="#3b5bcc" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 192,290 Q 180,282 160,296" fill="none" stroke="#3b5bcc" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="150" cy="300" rx="11" ry="9" fill="#1e3a8a" stroke="#172554" stroke-width="2"/>
+        <path d="M 144,297 Q 150,294 156,297" fill="none" stroke="#3b5bcc" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 116,282 Q 134,290 150,300 Q 166,290 184,282" fill="none" stroke="#cda45e" stroke-width="1.2" opacity=".7"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- =========================================================
+     EFECTOS: confeti, pétalos y destellos (canvas)
+     ========================================================= -->
+<canvas id="fx" class="fx" aria-hidden="true"></canvas>
+
+<!-- Botón de sonido flotante -->
+<button id="btn-sound" class="btn-sound" type="button" aria-label="Silenciar los aplausos" aria-pressed="false">
+  <span class="ico-on" aria-hidden="true">🔊</span><span class="ico-off" aria-hidden="true">🔇</span>
+</button>
+
+<main id="app">
+
+  <!-- ===================== ESCENA 0 — PORTADA ===================== -->
+  <section id="scene-0" class="scene scene--cover is-active" aria-label="Portada">
+    <div class="cover-stars" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <p class="cover-date">10 · diciembre · 2026</p>
+      <div class="cover-medallion" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <defs>
+            <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f0dcae"/><stop offset="50%" stop-color="#cda45e"/><stop offset="100%" stop-color="#9c7637"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="none" stroke="url(#g-gold)" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g-gold)" stroke-width=".8" stroke-dasharray="2 4"/>
+          <!-- birrete mini -->
+          <path d="M 26,52 L 60,40 L 94,52 L 60,64 Z" fill="#1e3a8a" stroke="url(#g-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 42,58 L 42,72 Q 60,82 78,72 L 78,58" fill="#1e3a8a" stroke="url(#g-gold)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M 60,52 Q 76,56 84,56 L 84,74" fill="none" stroke="#cda45e" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 81,74 L 79,84 L 89,84 L 87,74 Z" fill="#cda45e"/>
+          <circle cx="60" cy="52" r="2.2" fill="#e8c788"/>
+        </svg>
+      </div>
+      <h1 class="cover-title">Para Jazz <span class="emoji">🎓</span></h1>
+      <p class="cover-sub">Mapache Mapachoso tiene algo muy importante que decirte.</p>
+      <button id="btn-open" class="btn-gold btn-gold--big" type="button">Abrir</button>
+      <p class="cover-hint">Sube el volumen 🔊</p>
+    </div>
+  </section>
+
+  <!-- ===================== ESCENA 1 — GRAN ENTRADA ===================== -->
+  <section id="scene-1" class="scene scene--stage" aria-label="La gran entrada">
+    <div class="layout">
+      <div class="bubble-zone">
+        <div class="bubble" id="bubble-1" role="status">
+          <p>¡Señorita Jazz! Hoy es un día muy, muy importante…</p>
+        </div>
+      </div>
+      <div class="slot slot--mapache" data-slot="mapache"></div>
+      <div class="action-zone">
+        <button class="btn-gold btn-next" type="button" data-next="2">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ESCENA 2 — LAS FLORES ===================== -->
+  <section id="scene-2" class="scene scene--stage" aria-label="Las flores">
+    <div class="layout layout--flowers">
+      <div class="bubble-zone">
+        <div class="bubble bubble--flowers" id="bubble-2" role="status">
+          <p>Estas flores son para ti, por todo tu esfuerzo 💐</p>
+        </div>
+      </div>
+      <div class="duo">
+        <div class="slot slot--bouquet" data-slot="bouquet"></div>
+        <div class="slot slot--mapache" data-slot="mapache"></div>
+      </div>
+      <div class="action-zone">
+        <button class="btn-gold btn-next" type="button" data-next="3">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ESCENA 3 — EL RECONOCIMIENTO ===================== -->
+  <section id="scene-3" class="scene scene--diploma" aria-label="El reconocimiento">
+    <div class="diploma-backdrop">
+      <div class="scroll" id="scroll">
+        <div class="rod rod--top" aria-hidden="true"><span></span></div>
+        <div class="paper" id="paper">
+          <div class="paper-orla" aria-hidden="true">
+            <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
+          </div>
+          <div class="paper-inner">
+            <p class="rl d-eyebrow">✦ &nbsp;Mapache Mapachoso&nbsp; ✦</p>
+            <h2 class="rl d-title">Reconocimiento</h2>
+            <div class="rl d-divider" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2 L14 9 L21 9 L15.5 13.5 L17.5 21 L12 16.5 L6.5 21 L8.5 13.5 L3 9 L10 9 Z" fill="#cda45e"/></svg><span></span></div>
+            <p class="rl d-text">Mapache Mapachoso otorga el presente reconocimiento a</p>
+            <p class="rl d-name">Jazmín</p>
+            <p class="rl d-nick">Jazz Jazz Jazz, mi Rapi Jazz</p>
+            <p class="rl d-text">por su dedicación, su esfuerzo, su valentía y por nunca rendirse hasta lograr su graduación.</p>
+            <p class="rl d-proud">Estamos orgullosísimos de ti.</p>
+            <p class="rl d-date">10 de diciembre de 2026</p>
+            <div class="rl d-footer">
+              <div class="d-medal" aria-hidden="true">
+                <svg viewBox="0 0 80 110" width="64" height="88">
+                  <defs>
+                    <radialGradient id="g-medal" cx="40%" cy="35%" r="70%">
+                      <stop offset="0%" stop-color="#fbeac0"/><stop offset="55%" stop-color="#d8b06a"/><stop offset="100%" stop-color="#9c7637"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M 26,52 L 14,104 L 26,96 L 34,108 L 40,60 Z" fill="#1e3a8a" stroke="#172554" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M 54,52 L 66,104 L 54,96 L 46,108 L 40,60 Z" fill="#2747a8" stroke="#172554" stroke-width="1.5" stroke-linejoin="round"/>
+                  <g transform="translate(40,38)">
+                    <path d="M 0,-34 L 6,-30 L 13,-31 L 16,-25 L 23,-22 L 23,-15 L 28,-9 L 25,-3 L 27,4 L 22,9 L 21,16 L 14,18 L 10,24 L 3,23 L -3,28 L -8,23 L -15,24 L -18,18 L -25,15 L -25,8 L -30,3 L -27,-3 L -29,-10 L -23,-15 L -22,-22 L -15,-24 L -11,-30 L -4,-29 Z" fill="#cda45e" stroke="#9c7637" stroke-width="1.2" stroke-linejoin="round" transform="rotate(5)"/>
+                    <circle r="19" fill="url(#g-medal)" stroke="#9c7637" stroke-width="1.5"/>
+                    <circle r="15" fill="none" stroke="#fbeac0" stroke-width=".8" opacity=".8"/>
+                    <path d="M0 -9 L2.6 -2.8 L9 -2.8 L3.8 1.2 L5.6 7.6 L0 3.8 L-5.6 7.6 L-3.8 1.2 L-9 -2.8 L-2.6 -2.8 Z" fill="#fff6dc" stroke="#9c7637" stroke-width=".8" stroke-linejoin="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="d-sign">
+                <p class="d-sign-name">Mapache Mapachoso<br>&amp; Marcus</p>
+                <span class="d-sign-line"></span>
+                <p class="d-sign-label">Firma</p>
+              </div>
+              <div class="d-seal" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="66" height="66">
+                  <defs>
+                    <radialGradient id="g-wax" cx="38%" cy="32%" r="75%">
+                      <stop offset="0%" stop-color="#4f73d6"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#101f4e"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M 40,4 Q 52,2 58,9 Q 70,10 72,22 Q 79,30 75,41 Q 79,53 70,60 Q 67,72 55,73 Q 46,80 36,75 Q 24,78 17,69 Q 6,65 6,53 Q 0,43 6,33 Q 5,20 16,14 Q 24,4 40,4 Z" fill="url(#g-wax)"/>
+                  <circle cx="40" cy="40" r="24" fill="none" stroke="#6f8fe6" stroke-width="1.6" opacity=".55"/>
+                  <circle cx="40" cy="40" r="20" fill="none" stroke="#0d1a44" stroke-width="1" opacity=".6"/>
+                  <text x="40" y="47.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="21" font-weight="700" fill="#e8c788">MM</text>
+                  <path d="M 22,20 Q 30,12 42,12" fill="none" stroke="#a9bdf5" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rod rod--bottom" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="action-zone action-zone--diploma">
+        <button class="btn-gold btn-next" type="button" data-next="4">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ESCENA 4 — CELEBRACIÓN ===================== -->
+  <section id="scene-4" class="scene scene--stage" aria-label="Celebración final">
+    <div class="layout layout--finale">
+      <div class="finale-text">
+        <h2 class="finale-title"><span class="ink">¡Felicidades, Jazz!</span></h2>
+        <p class="finale-love"><span class="ink">Te quiero mucho.</span></p>
+        <p class="finale-sign"><span class="ink">— Marcus <span class="emoji">💙</span></span></p>
+      </div>
+      <div class="slot slot--mapache" data-slot="mapache"></div>
+      <div class="action-zone">
+        <button id="btn-replay" class="btn-replay" type="button">↺ Volver a ver</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
