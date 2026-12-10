@@ -682,7 +682,7 @@ body.mapache-visible .mapache-actor { opacity: 1; }
 .scroll {
   position: relative;
   width: 100%;
-  max-width: 500px;
+  max-width: min(500px + 4vw, 560px);
   margin: 0 auto;
 }
 .rod {
@@ -921,7 +921,7 @@ body.mapache-visible .mapache-actor { opacity: 1; }
 .finale-title {
   font-family: var(--font-hand);
   font-weight: 700;
-  font-size: clamp(2.6rem, 12.5vw, 5rem);
+  font-size: clamp(2.4rem, 11vw, 5rem);
   line-height: 1.15;
   margin: 0 0 .2rem;
   padding: 0 .1em;
