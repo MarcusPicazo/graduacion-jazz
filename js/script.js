@@ -421,7 +421,7 @@
       halfLeft / (FR.anchor - FR.left),
       halfRight / (FR.right - FR.anchor),
       r.height / ((FR.bottom - FR.top) / 1.4),
-      560
+      Math.max(560, Math.min(760, window.innerHeight * 0.8))
     );
     var h = w / 1.4;
     var x = cx - FR.anchor * w;
@@ -487,6 +487,12 @@
     $all('.bubble', scenes[i]).forEach(function (b) { b.classList.remove('is-shown'); });
   }
 
+  // asegura telón abierto, luces y mapache visibles (para escenas posteriores)
+  function ensureStage() {
+    body.classList.add('curtains-open', 'lights-on', 'mapache-visible');
+    FX.setAmbient(true);
+  }
+
   function slotOf(i, name) { return $('[data-slot="' + name + '"]', scenes[i]); }
 
   function talk(ms) {
@@ -537,6 +543,7 @@
   // ---------- Escena 2: las flores ----------
   function scene2() {
     showScene(2);
+    ensureStage();
     resetPose();
     var m = fitMapache(slotOf(2, 'mapache'));
     applyMap(m, true, 1.1);
@@ -607,6 +614,7 @@
   // ---------- Escena 4: celebración final ----------
   function scene4() {
     showScene(4);
+    ensureStage();
     resetPose();
     var text = $('.finale-text');
     text.classList.remove('is-writing');
