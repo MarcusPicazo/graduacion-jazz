@@ -6,3 +6,10 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# fraternidad-lab/ se publica como un sitio aparte; no se sirve en este.
+[[redirects]]
+  from = "/fraternidad-lab/*"
+  to = "/"
+  status = 404
+  force = true

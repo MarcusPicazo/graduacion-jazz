@@ -1,0 +1,13 @@
+# Proyecto Netlify independiente (no es el sitio de la graduación).
+# En Netlify: Add new site → Import from Git → este repo
+#   Base directory: fraternidad-lab
+#   Build command:  (vacío)
+#   Publish directory: fraternidad-lab
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

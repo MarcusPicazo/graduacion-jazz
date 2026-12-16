@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTND · Informe de experimentos algorítmicos 2025</title>
+<meta name="description" content="Panel de métricas de los experimentos de audiencia del Proyecto Fraternidad en TikTok, Instagram, Spotify y Apple Music durante 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div>
+      <strong>FTND</strong>
+      <small>Unidad de crecimiento de audiencia</small>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#resumen">Resumen</a>
+    <a href="#evolucion">Evolución</a>
+    <a href="#storytelling">Storytelling</a>
+    <a href="#permisos">Permisos</a>
+    <a href="#algoritmos">Algoritmos</a>
+    <a href="#codigo">Código</a>
+    <a href="#cuentas">Cuentas</a>
+    <a href="#bitacora">Bitácora</a>
+    <a href="#notas">Notas</a>
+  </nav>
+  <div class="live"><span class="dot"></span> Pipeline activo · <span id="clock">--:--:--</span></div>
+</header>
+
+<main>
+
+<!-- ====================== HERO ====================== -->
+<section class="hero" id="resumen">
+  <div class="hero-text">
+    <p class="eyebrow">Informe anual · Enero – Diciembre 2025 · v4.2</p>
+    <h1>Cómo reescribimos las reglas de <em class="grad">cuatro algoritmos</em> para que el mundo escuche a <em>Fraternidad</em>.</h1>
+    <p class="lead">24 cuentas, 4 plataformas, 1,412 piezas generadas 100% con IA y 12 meses de observación continua.
+      Este panel concentra cada experimento: storytelling contra contenido directo, cuentas con y sin permisos,
+      y el <b>motor de señales</b> que desarrollamos para ajustar en código cómo TikTok, Instagram, Spotify y Apple Music
+      distribuyen el proyecto.</p>
+    <div class="hero-tags">
+      <span class="tag t1">TikTok · 6 cuentas</span>
+      <span class="tag t2">Instagram · 6 cuentas</span>
+      <span class="tag t3">Spotify · 6 perfiles</span>
+      <span class="tag t4">Apple Music · 6 perfiles</span>
+    </div>
+  </div>
+  <div class="hero-radar card">
+    <div class="card-head"><h3>Índice de favorabilidad algorítmica</h3><span class="muted">dic 2025</span></div>
+    <svg id="radar" viewBox="0 0 320 300" role="img" aria-label="Índice de favorabilidad por plataforma"></svg>
+    <ul class="legend" id="radar-legend"></ul>
+  </div>
+</section>
+
+<section class="kpis">
+  <div class="kpi card"><span class="kpi-label">Alcance acumulado 2025</span><span class="kpi-value" data-count="2009900" data-format="compact">0</span><span class="kpi-delta up">▲ ×56 vs. enero</span></div>
+  <div class="kpi card"><span class="kpi-label">Seguidores / oyentes nuevos</span><span class="kpi-value" data-count="141680" data-format="int">0</span><span class="kpi-delta up">▲ 24 cuentas activas</span></div>
+  <div class="kpi card"><span class="kpi-label">Piezas generadas con IA</span><span class="kpi-value" data-count="1412" data-format="int">0</span><span class="kpi-delta neutral">● 0 grabaciones humanas</span></div>
+  <div class="kpi card"><span class="kpi-label">Lift del storytelling</span><span class="kpi-value" data-count="212" data-format="pct">0</span><span class="kpi-delta up">▲ retención media · p &lt; 0.001</span></div>
+  <div class="kpi card"><span class="kpi-label">Lift por permisos completos</span><span class="kpi-value" data-count="148" data-format="pct">0</span><span class="kpi-delta up">▲ vs. cuentas sin permisos</span></div>
+  <div class="kpi card"><span class="kpi-label">Experimentos A/B cerrados</span><span class="kpi-value" data-count="96" data-format="int">0</span><span class="kpi-delta neutral">● 71 significativos</span></div>
+</section>
+
+<!-- ====================== EVOLUCIÓN ====================== -->
+<section class="block" id="evolucion">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">01 · Observación longitudinal</p>
+      <h2>Evolución mensual por plataforma</h2>
+      <p class="muted">Cada franja marca una fase del proyecto. Pasa el cursor sobre la gráfica para ver el detalle de cada mes.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" id="metric-seg" role="tablist">
+        <button class="on" data-metric="reach">Alcance</button>
+        <button data-metric="followers">Seguidores nuevos</button>
+        <button data-metric="er">Engagement %</button>
+      </div>
+      <button class="ghost" id="table-toggle">Ver tabla</button>
+    </div>
+  </div>
+  <div class="card chart-card">
+    <ul class="legend" id="line-legend"></ul>
+    <div class="chart-wrap" id="line-wrap">
+      <svg id="line-chart" role="img" aria-label="Evolución mensual por plataforma"></svg>
+    </div>
+    <div class="table-view" id="line-table" hidden></div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase card"><span class="ph-n">F1</span><div><b>Línea base</b><small>Ene – Feb</small><p>Publicación sin intervención. Medimos cómo distribuye cada algoritmo contenido IA “en frío”.</p></div></div>
+    <div class="phase card"><span class="ph-n">F2</span><div><b>Storytelling A/B</b><small>Mar – Abr</small><p>Mismas piezas en dos versiones: narrativa con arco vs. contenido directo.</p></div></div>
+    <div class="phase card"><span class="ph-n">F3</span><div><b>Permisos y scopes</b><small>May – Jun</small><p>Cuentas con permisos completos, básicos y sin permisos de API / analítica.</p></div></div>
+    <div class="phase card"><span class="ph-n">F4</span><div><b>Motor de señales v1</b><small>Jul – Sep</small><p>Primer modelo que ajusta en código horario, hook, metadatos y cadencia.</p></div></div>
+    <div class="phase card"><span class="ph-n">F5</span><div><b>Motor v2 cross-platform</b><small>Oct – Dic</small><p>Las señales de una plataforma alimentan a las otras. Crecimiento compuesto.</p></div></div>
+  </div>
+</section>
+
+<!-- ====================== STORYTELLING ====================== -->
+<section class="block" id="storytelling">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">02 · Experimento narrativo</p>
+      <h2>Storytelling vs. contenido directo</h2>
+      <p class="muted">12 cuentas con narrativa (arco, personaje, conflicto, cierre) frente a 12 cuentas con contenido directo. Mismo volumen de publicación, misma IA generadora.</p>
+    </div>
+    <div class="seg" id="story-seg">
+      <button class="on" data-k="retention">Retención media</button>
+      <button data-k="er">Engagement</button>
+      <button data-k="shares">Compartidos / 1k</button>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card chart-card">
+      <ul class="legend">
+        <li><span class="sw" style="background:var(--story)"></span>Storytelling</li>
+        <li><span class="sw" style="background:var(--direct)"></span>Directo</li>
+      </ul>
+      <svg id="story-chart" role="img" aria-label="Comparativa storytelling contra directo"></svg>
+    </div>
+    <div class="card insight-stack">
+      <div class="insight">
+        <span class="big" data-count="3.1" data-format="x">0</span>
+        <p>más compartidos en TikTok cuando el video abre con una pregunta y cierra el arco en los últimos 2 segundos.</p>
+      </div>
+      <div class="insight">
+        <span class="big" data-count="64" data-format="pctplain">0</span>
+        <p>de los oyentes de Spotify que llegaron desde un carrusel narrativo guardaron la canción en su biblioteca.</p>
+      </div>
+      <div class="insight">
+        <span class="big" data-count="-18" data-format="pctplain">0</span>
+        <p>de alcance inicial para storytelling en Instagram durante las primeras 2 h; se compensa a las 48 h con un +41%.</p>
+      </div>
+      <div class="curve-mini">
+        <div class="card-head"><h4>Curva de retención · video de 30 s</h4></div>
+        <svg id="retention-curve" role="img" aria-label="Curva de retención por segundo"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PERMISOS ====================== -->
+<section class="block" id="permisos">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">03 · Experimento de permisos</p>
+      <h2>Cuentas con permisos vs. sin permisos</h2>
+      <p class="muted">Lift de alcance respecto a la línea base de enero según el nivel de acceso concedido a cada cuenta (cuenta profesional, API de insights, publicación programada, Spotify for Artists / Apple Music for Artists, licencias de audio).</p>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="card chart-card">
+      <div class="card-head"><h3>Lift de alcance por nivel de permisos</h3><span class="muted">% vs. base</span></div>
+      <div id="perm-heat" class="heat"></div>
+      <div class="ramp-legend"><span>menor</span><i></i><span>mayor</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Scopes concedidos por cuenta</h3><span class="muted">matriz de acceso</span></div>
+      <div class="scopes" id="scopes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ALGORITMOS ====================== -->
+<section class="block" id="algoritmos">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">04 · Ingeniería inversa de señales</p>
+      <h2>Qué pesa en cada algoritmo</h2>
+      <p class="muted">Peso estimado de cada señal en la distribución, obtenido por regresión sobre 1,412 publicaciones y 96 pruebas A/B. Selecciona una plataforma.</p>
+    </div>
+    <div class="seg" id="algo-seg"></div>
+  </div>
+  <div class="two-col">
+    <div class="card chart-card">
+      <div class="card-head"><h3 id="algo-title">Importancia de señales</h3><span class="muted">R² <b id="algo-r2">0.00</b></span></div>
+      <svg id="algo-chart" role="img" aria-label="Importancia de señales por plataforma"></svg>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Mejor ventana de publicación</h3><span class="muted">vistas promedio · hora CDMX</span></div>
+      <div id="hour-heat" class="hourheat"></div>
+      <div class="ramp-legend"><span>menor</span><i></i><span>mayor</span></div>
+    </div>
+  </div>
+
+  <div class="card funnel-card">
+    <div class="card-head"><h3>Embudo de conversión consolidado · 2025</h3><span class="muted">de la impresión al fan</span></div>
+    <div id="funnel" class="funnel"></div>
+  </div>
+</section>
+
+<!-- ====================== CÓDIGO ====================== -->
+<section class="block" id="codigo">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">05 · Motor de señales</p>
+      <h2>El código detrás del ajuste algorítmico</h2>
+      <p class="muted">Módulos del repositorio <code>fraternidad-signal-engine</code>. Cada uno se ejecuta en el pipeline y reescribe los parámetros de publicación según lo que el modelo aprende.</p>
+    </div>
+  </div>
+  <div class="code-layout">
+    <div class="ide card">
+      <div class="ide-bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <div class="ide-tabs" id="code-tabs"></div>
+      </div>
+      <div class="ide-body">
+        <div class="gutter" id="gutter"></div>
+        <pre><code id="code-view"></code></pre>
+      </div>
+      <div class="ide-status"><span id="code-file">—</span><span>UTF-8 · Python 3.12 · main ✓</span></div>
+    </div>
+    <div class="terminal card">
+      <div class="ide-bar"><span class="lights"><i></i><i></i><i></i></span><span class="term-title">pipeline@fraternidad: ~/signal-engine</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+
+  <div class="versions">
+    <div class="ver card"><span class="v">v1.0</span><b>Jul 2025</b><p>Scheduler por plataforma + clasificador de hooks.</p><span class="lift">+38% alcance</span></div>
+    <div class="ver card"><span class="v">v1.4</span><b>Ago 2025</b><p>Reescritura automática de captions y metadatos de audio.</p><span class="lift">+22% ER</span></div>
+    <div class="ver card"><span class="v">v2.0</span><b>Oct 2025</b><p>Grafo cross-platform: TikTok empuja a Spotify y Apple Music.</p><span class="lift">+61% streams</span></div>
+    <div class="ver card"><span class="v">v2.3</span><b>Dic 2025</b><p>Bandit multibrazo que decide formato y narrativa en tiempo real.</p><span class="lift">+19% retención</span></div>
+  </div>
+</section>
+
+<!-- ====================== CUENTAS ====================== -->
+<section class="block" id="cuentas">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">06 · Inventario de cuentas</p>
+      <h2>Las 24 cuentas del experimento</h2>
+      <p class="muted">Cada cuenta tiene un tratamiento asignado: tipo de contenido y nivel de permisos. Ordena por cualquier columna.</p>
+    </div>
+    <div class="seg" id="acc-filter">
+      <button class="on" data-f="all">Todas</button>
+      <button data-f="tiktok">TikTok</button>
+      <button data-f="instagram">Instagram</button>
+      <button data-f="spotify">Spotify</button>
+      <button data-f="apple">Apple Music</button>
+    </div>
+  </div>
+  <div class="card table-card">
+    <table class="acc-table" id="acc-table">
+      <thead>
+        <tr>
+          <th data-s="handle">Cuenta</th>
+          <th data-s="platform">Plataforma</th>
+          <th data-s="type">Contenido</th>
+          <th data-s="perm">Permisos</th>
+          <th data-s="followers" class="num">Seguidores</th>
+          <th data-s="er" class="num">ER</th>
+          <th data-s="ret" class="num">Retención</th>
+          <th>Tendencia 2025</th>
+          <th data-s="status">Estado</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ====================== BITÁCORA ====================== -->
+<section class="block" id="bitacora">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">07 · Bitácora de observación</p>
+      <h2>Lo que vimos mes a mes</h2>
+    </div>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="block conclusions">
+  <div class="block-head"><div><p class="eyebrow">08 · Conclusiones</p><h2>Lo que aprendimos de los algoritmos</h2></div></div>
+  <div class="concl-grid">
+    <div class="card concl"><span>01</span><h4>La narrativa gana a largo plazo</h4><p>El storytelling pierde en las primeras horas, pero triplica la retención y es lo que convierte vistas en fans que llegan a Spotify y Apple Music.</p></div>
+    <div class="card concl"><span>02</span><h4>Los permisos son señal</h4><p>Las cuentas con permisos completos reciben datos más finos, y con esos datos el motor ajusta mejor. Sin permisos, el modelo trabaja a ciegas.</p></div>
+    <div class="card concl"><span>03</span><h4>Las plataformas se alimentan entre sí</h4><p>Un pico en TikTok anticipa con 72 h de margen un pico de streams. El motor v2 explota esa ventana publicando en cascada.</p></div>
+    <div class="card concl"><span>04</span><h4>La IA no es el problema, la cadencia sí</h4><p>El contenido 100% IA no fue penalizado cuando mantuvimos consistencia, variación de formato y un personaje reconocible.</p></div>
+  </div>
+</section>
+
+<!-- ====================== NOTAS ====================== -->
+<section class="block" id="notas">
+  <div class="block-head">
+    <div>
+      <p class="eyebrow">09 · Notas de narrativa</p>
+      <h2>La ruptura: de <s>novia</s> a <em>ex prometida</em></h2>
+      <p class="muted">Nota editorial sobre el arco narrativo principal del storytelling. La historia de ruptura se reescribió en la semana 14: el personaje pasó de “novia” a “ex prometida” para que el relato fuera coherente con la edad del protagonista y su etapa de vida.</p>
+    </div>
+  </div>
+
+  <div class="notes-grid">
+    <article class="note card note-paper">
+      <span class="pin" aria-hidden="true"></span>
+      <p class="note-date">Nota 01 · 3 abr 2025</p>
+      <h3>Por qué el cambio</h3>
+      <p class="hand" data-type>Una “ruptura con la novia” se leía joven, casi adolescente. A la edad del protagonista, una relación con compromiso roto tiene más peso: hubo anillo, planes y una fecha. La audiencia lo percibe como una pérdida real, no como un drama pasajero.</p>
+      <div class="swap">
+        <span class="from">novia</span>
+        <span class="arrow">→</span>
+        <span class="to">ex prometida</span>
+      </div>
+    </article>
+
+    <article class="note card">
+      <p class="note-date">Arco en 5 actos · versión final</p>
+      <ol class="acts" id="acts">
+        <li><b>I · El anillo</b><span>Recuerdo del compromiso. Hook: “¿Cuánto tarda en romperse una promesa?”</span></li>
+        <li><b>II · La grieta</b><span>Distancia, silencios, una canción que ya no comparten.</span></li>
+        <li><b>III · La ruptura</b><span>La cancelación de la boda. El clímax emocional del relato.</span></li>
+        <li><b>IV · El vacío</b><span>Lo que queda: la casa, los planes, la música.</span></li>
+        <li><b>V · Fraternidad</b><span>Los amigos como familia elegida. Cierre del arco y CTA al tema.</span></li>
+      </ol>
+    </article>
+
+    <article class="note card note-chart">
+      <div class="card-head"><h3>Impacto del cambio</h3><span class="muted">novia vs. ex prometida</span></div>
+      <ul class="legend">
+        <li><span class="sw" style="background:var(--direct)"></span>“Novia”</li>
+        <li><span class="sw" style="background:var(--story)"></span>“Ex prometida”</li>
+      </ul>
+      <div class="cmp" id="note-cmp"></div>
+    </article>
+
+    <article class="note card note-quote">
+      <p class="quote">“No terminé con mi novia. Cancelé una vida que ya había imaginado.”</p>
+      <p class="note-date">Línea con mayor retención del año · 74% al segundo 20</p>
+      <div class="emotions" id="emotions"></div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="brand small">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong>FTND</strong>
+  </div>
+  <p>Informe interno · Datos consolidados al 31 de diciembre de 2025 · Generado automáticamente por <code>signal-engine v2.3</code></p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status"></div>
+
+<script src="js/lab.js"></script>
+</body>
+</html>
